@@ -38,9 +38,12 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
 .path{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px}
 .path li{border-top:4px solid var(--t);padding-top:10px;line-height:1.35}
 .path b{display:block}
+#up{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:52px;height:52px;padding:0;justify-content:center;border-radius:50%;background:#140d0a;color:#fff3e4;box-shadow:0 0 0 2px #fff3e4;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+#up.on{opacity:1;visibility:visible;transform:none}
+#up:hover{background:#ff5a1f;color:#140d0a}
 footer{color:#cdbfb7;padding:36px 0 48px;font-size:17px}
 @media(max-width:760px){.w{padding:0 16px}header{padding:40px 0 32px}section{padding:48px 0 52px}.top{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#up{transition:none}}
 </style>
 </head>
 <body>
@@ -81,7 +84,13 @@ footer{color:#cdbfb7;padding:36px 0 48px;font-size:17px}
 
 <footer><div class="w"><p>© 2026 Kotani. Сделано в соавторстве с Claude. Личный проект, с BMW не связан. На экранах макеты, данные для примера.</p></div></footer>
 
+<button id="up" type="button" aria-label="Наверх" title="Наверх"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+
 <script>
+const up = document.getElementById("up");
+const showUp = () => up.classList.toggle("on", scrollY > 400);
+addEventListener("scroll", showUp, { passive: true }); showUp();
+up.onclick = () => scrollTo({ top: 0 });
 // Ссылки на скачивание или репозиторий. Пока кавычки пустые, кнопки «Скачать» нет.
 const LINKS = { radio: "", player: "", logbook: "", hudbridge: "" };
 for (const [id, url] of Object.entries(LINKS)) if (url) {
